@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire d'inscription</title>
+        <!-- custom css file link  -->
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: #2980b9;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+            margin-bottom: 20px;
+        }
+        
+        .required-section .section-title {
+            color: #e74c3c;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input[type="radio"] {
+            margin-right: 8px;
+        }
+        
+        .form-hint {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 5px;
+            margin-bottom: 0;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .cancel-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .departement-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .departement-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+        
+        .required-note {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body style="background-color: #d1d0cf;">
+    <!-- header section starts  -->
+
+<header class="header">
+
+    <a href="index.html" class="logo"> <img src="image/image01.jpg" alt="logo" width="130" height="30"> </a>
+
+    <nav class="navbar">
+        <a href="index.html">Accueil</a>
+        <a href="index1.html">Liste</a>
+        <a href="index2.html">Information</a>
+        <a href="index3.html">Formulaire</a>
+    </nav>
+
+    <div id="menu-btn" class="fas fa-bars"></div>
+
+</header>
+
+<!-- header section ends -->
+    <h1>Formulaire d'inscription</h1>
+    
+    <form id="registrationForm" action="#" method="post">
+        <!-- Section Informations Obligatoires -->
+        <div class="form-section required-section">
+            <h2 class="section-title">Informations Obligatoires</h2>
+            <p class="required-note">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+            
+            <!-- Pseudo -->
+            <div class="form-group">
+                <label for="pseudo" class="required">Pseudo</label>
+                <input type="text" id="pseudo" name="pseudo" placeholder="Ex: Jean Pierre" required>
+                <p class="form-hint">Veuillez entrer votre pseudo (ex: votre nom)</p>
+            </div>
+            
+            <!-- Adresse -->
+            <div class="form-group">
+                <label for="address" class="required">Adresse</label>
+                <input type="text" id="address" name="address" required>
+            </div>
+            
+            <!-- Téléphone -->
+            <div class="form-group">
+                <label for="phone" class="required">Numéro de téléphone</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            
+            <!-- Sexe -->
+            <div class="form-group">
+                <label class="required">Sexe</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="male" name="gender" value="masculin" required>
+                        <label for="male">Masculin</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="female" name="gender" value="féminin">
+                        <label for="female">Féminin</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Âge -->
+            <div class="form-group">
+                <label class="required">Âge</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="minor" name="age" value="mineur">
+                        <label for="minor">Mineur</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="major" name="age" value="majeur" checked required>
+                        <label for="major">Majeur</label>
+                    </div>
+                </div>
+                <p class="form-hint">Le visiteur doit être majeur pour s'inscrire</p>
+            </div>
+            
+            <!-- Département et Ville -->
+            <div class="form-group">
+                <label for="department" class="required">Département et Ville</label>
+                <div class="departement-group">
+                    <select id="department" name="department" required>
+                        <option value="" disabled selected>Sélectionnez un département</option>
+                        <option value="artibonite">Artibonite</option>
+                        <option value="centre">Centre</option>
+                        <option value="grandanse">Grand'Anse</option>
+                        <option value="nippes">Nippes</option>
+                        <option value="nord">Nord</option>
+                        <option value="nordest">Nord-Est</option>
+                        <option value="nordouest">Nord-Ouest</option>
+                        <option value="ouest">Ouest</option>
+                        <option value="sud">Sud</option>
+                        <option value="sudest">Sud-Est</option>
+                    </select>
+                    
+                    <select id="city" name="city" required>
+                        <option value="" disabled selected>Sélectionnez d'abord un département</option>
+                    </select>
+                </div>
+                <p class="form-hint">Sélectionnez votre département puis votre ville</p>
+            </div>
+        </div>
+        
+        <!-- Section Formations Facultatives -->
+        <div class="form-section">
+            <h2 class="section-title">Formations Facultatives</h2>
+            
+            <!-- Email (facultatif) -->
+            <div class="form-group">
+                <label for="email">Adresse email (facultatif)</label>
+                <input type="email" id="email" name="email">
+                <p class="form-hint">Si vous souhaitez recevoir des informations supplémentaires</p>
+            </div>
+            
+            <!-- Centre d'intérêt -->
+            <div class="form-group">
+                <label for="interest">Centre d'intérêt (facultatif)</label>
+                <select id="interest" name="interest">
+                    <option value="" selected>Sélectionnez un centre d'intérêt</option>
+                    <option value="informatique">Optimisation des Lignes de Congélation</option>
+                    <option value="commerce">Technicien de Maintenance Préventive</option>
+                    <option value="sante">Étude de Marché et Positionnement Produit</option>
+                    <option value="education">Assurance Qualité et Normes HACCP</option>
+                    <option value="agriculture">Gestion de la Chaîne du Froid</option>
+                    <option value="art">Assistant(e) de Direction des Opérations</option>
+                </select>
+            </div>
+            
+            <!-- Commentaire -->
+            <div class="form-group">
+                <label for="comments">Commentaires (facultatif)</label>
+                <textarea id="comments" name="comments" rows="4" placeholder="Avez-vous des commentaires ou des questions ?"></textarea>
+            </div>
+        </div>
+        
+        <!-- Boutons -->
+        <div class="button-group">
+            <button type="submit" class="submit-btn">Envoyer le formulaire</button>
+            <button type="reset" class="cancel-btn">Annuler</button>
+        </div>
+    </form>
+
+    <script>
+        // Données des villes par département en Haïti
+        const citiesByDepartment = {
+            "artibonite": ["Gonaïves", "Saint-Marc", "Desdunes", "Petite-Rivière-de-l'Artibonite", "Verrettes"],
+            "centre": ["Hinche", "Mirebalais", "Lascahobas", "Belladère", "Boucan-Carré"],
+            "grandanse": ["Jérémie", "Anse-d'Ainault", "Dame-Marie", "Les Irois", "Corail"],
+            "nippes": ["Miragoâne", "Petit-Trou-de-Nippes", "Anse-à-Veau", "Arnaud", "Baradères"],
+            "nord": ["Cap-Haïtien", "Limbé", "Plaisance", "Grande-Rivière-du-Nord", "Acul-du-Nord"],
+            "nordest": ["Fort-Liberté", "Trou-du-Nord", "Ouanaminthe", "Mombin-Crochu", "Caracol"],
+            "nordouest": ["Port-de-Paix", "Saint-Louis-du-Nord", "Jean-Rabel", "Môle-Saint-Nicolas", "Anse-à-Foleur"],
+            "ouest": ["Port-au-Prince", "Carrefour", "Delmas", "Pétion-Ville", "Léogane"],
+            "sud": ["Les Cayes", "Aquin", "Cavaillon", "Saint-Louis-du-Sud", "Port-à-Piment"],
+            "sudest": ["Jacmel", "Marigot", "Bainet", "Côtes-de-Fer", "Thiotte"]
+        };
+
+        // Récupérer les éléments du DOM
+        const departmentSelect = document.getElementById('department');
+        const citySelect = document.getElementById('city');
+
+        // Écouter les changements sur le département
+        departmentSelect.addEventListener('change', function() {
+            const selectedDepartment = this.value;
+            
+            // Réinitialiser la liste des villes
+            citySelect.innerHTML = '<option value="" disabled selected>Sélectionnez une ville</option>';
+            
+            // Remplir la liste des villes pour le département sélectionné
+            if (selectedDepartment && citiesByDepartment[selectedDepartment]) {
+                citiesByDepartment[selectedDepartment].forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.toLowerCase().replace(/\s+/g, '-');
+                    option.textContent = city;
+                    citySelect.appendChild(option);
+                });
+            }
+        });
+
+        // Validation du formulaire
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            // Vérifier que l'âge majeur est bien sélectionné
+            const ageMajor = document.getElementById('major').checked;
+            
+            if (!ageMajor) {
+                alert("Vous devez être majeur pour vous inscrire.");
+                event.preventDefault();
+                return false;
+            }
+            
+            // Vérifier que tous les champs obligatoires sont remplis
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = '#e74c3c';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!isValid) {
+                alert("Veuillez remplir tous les champs obligatoires.");
+                event.preventDefault();
+                return false;
+            }
+            
+            // Si tout est valide, on peut soumettre le formulaire
+            alert("Formulaire soumis avec succès !");
+            // Dans un cas réel, on enlèverait cette alerte et le formulaire serait soumis normalement
+            event.preventDefault();
+            return false;
+        });
+
+        // Réinitialiser le formulaire
+        document.querySelector('.cancel-btn').addEventListener('click', function() {
+            if (confirm("Voulez-vous vraiment annuler et réinitialiser le formulaire ?")) {
+                document.getElementById('registrationForm').reset();
+                citySelect.innerHTML = '<option value="" disabled selected>Sélectionnez d\'abord un département</option>';
+            }
+        });
+    </script>
+</body>
+</html>
